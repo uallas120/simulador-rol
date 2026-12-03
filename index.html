@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d1b">
+  <meta name="description" content="Simulador fictício para treinamento de autocontrole.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <title>ROULETTE CONTROL AI</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">R</div><div><strong>ROULETTE CONTROL</strong><small>AI · TREINO DE AUTOCONTROLE</small></div></div>
+    <span class="status"><i></i> SIMULAÇÃO FICTÍCIA</span>
+  </header>
+
+  <main>
+    <section class="hero panel">
+      <div>
+        <p class="eyebrow">MINHA CARTEIRA FICTÍCIA</p>
+        <div class="balance" id="balance">R$ 1.000,00</div>
+        <p class="muted" id="walletNote">Saldo de treinamento · sem dinheiro real</p>
+      </div>
+      <div class="hero-stats">
+        <div><span>Resultado total</span><b id="netResult">R$ 0,00</b></div>
+        <div><span>Rodadas registradas</span><b id="roundCount">0</b></div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Navegação">
+      <button class="tab active" data-tab="simulator">Simulador</button>
+      <button class="tab" data-tab="behavior">Meu comportamento</button>
+      <button class="tab" data-tab="history">Histórico</button>
+    </nav>
+
+    <section id="simulator" class="tab-page">
+      <div class="section-heading"><div><p class="eyebrow">AMBIENTE DE TREINO</p><h1>Simulador de roleta</h1></div><span class="pill">Europeia · 0–36</span></div>
+      <div class="mode-switch">
+        <button class="mode active" data-mode="virtual">Roleta virtual</button>
+        <button class="mode" data-mode="manual">Registro manual</button>
+      </div>
+
+      <div class="roulette-card panel">
+        <div class="wheel-wrap"><div class="wheel" id="wheel"><div class="wheel-center">0–36</div></div></div>
+        <div class="last-result">
+          <span class="muted">ÚLTIMO RESULTADO</span>
+          <div class="result-ball" id="lastNumber">—</div>
+          <b id="lastColor">Aguardando rodada</b>
+        </div>
+        <div id="manualEntry" class="manual-entry hidden">
+          <label for="manualNumber">Número observado (0 a 36)</label>
+          <div class="manual-row"><input id="manualNumber" type="number" min="0" max="36" inputmode="numeric" placeholder="Ex.: 17"><button id="recordManual" class="primary">Registrar resultado</button></div>
+        </div>
+      </div>
+
+      <div class="panel bet-panel">
+        <div class="section-heading compact"><div><p class="eyebrow">SUA SIMULAÇÃO</p><h2>Monte uma aposta fictícia</h2></div><span class="pill">Sem valor real</span></div>
+        <div class="field-label">Tipo de aposta</div>
+        <div class="choice-grid" id="betChoices">
+          <button class="choice selected" data-bet="red">Vermelho</button>
+          <button class="choice" data-bet="black">Preto</button>
+          <button class="choice" data-bet="even">Par</button>
+          <button class="choice" data-bet="odd">Ímpar</button>
+          <button class="choice" data-bet="low">1–18</button>
+          <button class="choice" data-bet="high">19–36</button>
+        </div>
+        <div class="field-label">Valor da ficha</div>
+        <div class="chips" id="chips">
+          <button class="chip selected" data-value="2.5">R$ 2,50</button>
+          <button class="chip" data-value="5">R$ 5</button>
+          <button class="chip" data-value="10">R$ 10</button>
+          <button class="chip" data-value="20">R$ 20</button>
+          <button class="chip" data-value="50">R$ 50</button>
+          <button class="chip" data-value="100">R$ 100</button>
+          <button class="chip" data-value="500">R$ 500</button>
+          <button class="chip" data-value="1000">R$ 1.000</button>
+        </div>
+        <div class="bet-summary"><span>Aposta selecionada</span><strong id="betSummary">Vermelho · R$ 2,50</strong></div>
+        <button id="placeBet" class="primary full">Registrar aposta fictícia</button>
+        <p class="small muted">Apostas são registradas antes do resultado. A roleta não prevê nem melhora as chances de resultados futuros.</p>
+      </div>
+
+      <div class="panel protection-panel" id="protectionPanel">
+        <div class="protection-icon">盾</div>
+        <div><b>Modo Protetor ativo</b><p id="protectionText">Seus limites e sinais de impulso são acompanhados durante a simulação.</p></div>
+      </div>
+      <div class="panel session-panel">
+        <div class="section-heading compact"><div><p class="eyebrow">SESSÃO ATUAL</p><h2>Resumo</h2></div><button id="endSession" class="text-button">Encerrar sessão</button></div>
+        <div class="stats-grid">
+          <div><span>Ganhos fictícios</span><b class="positive" id="wins">R$ 0,00</b></div>
+          <div><span>Perdas fictícias</span><b class="negative" id="losses">R$ 0,00</b></div>
+          <div><span>Tempo de sessão</span><b id="sessionTime">00:00</b></div>
+          <div><span>Sequência de perdas</span><b id="lossStreak">0</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="behavior" class="tab-page hidden">
+      <div class="section-heading"><div><p class="eyebrow">NÃO É SOBRE GANHAR</p><h1>Meu comportamento</h1></div></div>
+      <div class="panel behavior-score">
+        <p class="eyebrow">ÍNDICE DE AUTOCONTROLE</p>
+        <div class="score" id="score">—</div>
+        <p class="muted" id="scoreText">Registre algumas decisões para iniciar sua avaliação.</p>
+        <div class="progress"><span id="scoreBar"></span></div>
+      </div>
+      <div class="panel">
+        <h2>Sinais observados</h2>
+        <div class="signal-row"><span>Aumento de valor após perda</span><b id="chaseCount">0</b></div>
+        <div class="signal-row"><span>Sequências de perdas</span><b id="streakCount">0</b></div>
+        <div class="signal-row"><span>Pausas de proteção</span><b id="pauseCount">0</b></div>
+        <div class="signal-row"><span>Reposições solicitadas</span><b id="reloadCount">0</b></div>
+      </div>
+      <div class="panel insight">
+        <h2>Orientação da inteligência</h2>
+        <p id="insightText">O melhor resultado deste treinamento é respeitar seus limites e conseguir parar. Ganhos fictícios não representam habilidade ou previsão.</p>
+      </div>
+    </section>
+
+    <section id="history" class="tab-page hidden">
+      <div class="section-heading"><div><p class="eyebrow">TRANSPARÊNCIA</p><h1>Histórico</h1></div><button id="exportData" class="text-button">Exportar</button></div>
+      <div class="panel"><div id="historyList" class="history-list"><p class="muted">Nenhuma rodada registrada ainda.</p></div></div>
+    </section>
+
+    <footer><p>Ferramenta de treinamento comportamental. Não oferece previsões, estratégias de aposta ou possibilidade de dinheiro real.</p><button id="resetData" class="text-button danger-text">Apagar dados deste dispositivo</button></footer>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-symbol" id="modalSymbol">!</div>
+      <p class="eyebrow">MODO PROTETOR</p>
+      <h2 id="modalTitle">Pausa necessária</h2>
+      <p id="modalMessage"></p>
+      <div class="timer" id="modalTimer">02:00</div>
+      <label class="reflection-label" for="reflection">O que está motivando sua vontade de continuar?</label>
+      <textarea id="reflection" rows="3" placeholder="Escreva uma resposta antes de voltar..."></textarea>
+      <button id="modalAction" class="primary full" disabled>Continuar em pausa</button>
+      <button id="closeApp" class="text-button full">Fechar simulador por agora</button>
+    </div>
+  </div>
+
+  <div id="reloadModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-symbol">⏳</div><p class="eyebrow">DESCANSO OBRIGATÓRIO</p>
+      <h2>Carteira zerada</h2>
+      <p>O saldo fictício chegou a zero. Faça uma pausa completa antes de considerar uma nova simulação.</p>
+      <div class="timer" id="reloadTimer">10:00</div>
+      <p class="muted small">Ao terminar a pausa, você poderá solicitar uma nova dotação de treinamento de R$ 1.000. O histórico de perdas permanece registrado.</p>
+      <button id="requestReload" class="primary full" disabled>Solicitar R$ 1.000 fictícios</button>
+      <button id="reloadClose" class="text-button full">Encerrar por agora</button>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
