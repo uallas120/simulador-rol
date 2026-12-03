@@ -43,11 +43,23 @@
       </div>
 
       <div class="roulette-card panel">
-        <div class="wheel-wrap"><div class="wheel" id="wheel"><div class="wheel-center">0–36</div></div></div>
+        <div class="wheel-wrap">
+          <div class="wheel-stage" aria-label="Roleta europeia animada">
+            <div class="wheel" id="wheel">
+              <div class="wheel-rim"></div>
+              <div class="wheel-number-ring" id="wheelNumbers"></div>
+              <div class="wheel-center"><span>ROULETTE</span><b>EUROPEAN</b></div>
+            </div>
+            <div class="ball-track"><div class="wheel-ball" id="wheelBall"></div></div>
+            <div class="wheel-pointer"></div>
+          </div>
+        </div>
         <div class="last-result">
           <span class="muted">ÚLTIMO RESULTADO</span>
           <div class="result-ball" id="lastNumber">—</div>
           <b id="lastColor">Aguardando rodada</b>
+          <div class="auto-status"><i id="autoDot"></i><span id="autoStatus">Preparando sorteio automático…</span></div>
+          <button id="autoToggle" class="auto-toggle">Pausar sorteios</button>
         </div>
         <div id="manualEntry" class="manual-entry hidden">
           <label for="manualNumber">Número observado (0 a 36)</label>
